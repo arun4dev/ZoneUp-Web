@@ -1,0 +1,193 @@
+.container-gradient-desktop {
+    background: linear-gradient(
+      254deg,
+      rgba(255, 255, 255, 0) -3.33%,
+      #fff 110.21%
+    );
+  }
+
+  .glass-card {
+    background: linear-gradient(
+      255deg,
+      rgba(255, 255, 255, 0.2) -26.3%,
+      rgba(255, 255, 255, 0.52) 42.44%,
+      rgba(255, 255, 255, 0.88) 110.19%
+    );
+  }
+
+  .plasma-count-container {
+    background: linear-gradient(
+      255deg,
+      rgba(255, 255, 255, 0.2) -26.3%,
+      rgba(255, 255, 255, 0.52) 42.44%,
+      rgba(255, 255, 255, 0.88) 110.19%
+    );
+  }
+
+  .notification {
+    background: linear-gradient(
+      255deg,
+      rgba(255, 255, 255, 0.2) -26.3%,
+      rgba(255, 255, 255, 0.52) 42.44%,
+      rgba(255, 255, 255, 0.88) 110.19%
+    );
+  }
+
+  .form_input {
+    background: linear-gradient(
+      254deg,
+      rgba(255, 255, 255, 0) -3.33%,
+      rgba(255, 255, 255, 0.5) 110.21%
+    );
+  }
+
+  .location-popup {
+    background: linear-gradient(
+      254deg,
+      rgba(255, 255, 255, 0) -3.33%,
+      #fff 110.21%
+    );
+  }
+
+  .faq_accordion {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+      254deg,
+      rgba(255, 255, 255, 0) -3.33%,
+      #fff 110.21%
+    );
+    z-index: 0;
+    /* create stacking context */
+  }
+
+  .faq_accordion::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      254deg,
+      rgba(255, 255, 255, 0) -3.33%,
+      #fff 50%
+    );
+    opacity: 0;
+    transition: opacity 0.4s cubic-bezier(0, 0, 0, 1);
+    z-index: -1;
+    /* sits behind text */
+  }
+
+  .faq_accordion:hover::before {
+    opacity: 1;
+  }
+
+  #hide-menu-button {
+    display: block;
+  }
+
+  #show-menu-button {
+    display: none;
+  }
+
+  /* On 991px and down */
+  @media (max-width: 991px) {
+    #hide-menu-button {
+      display: none;
+    }
+
+    #show-menu-button {
+      display: block;
+    }
+  }
+
+  .slider_slide .glass-card {
+    position: relative;
+    background: linear-gradient(
+      255deg,
+      rgba(255, 255, 255, 0.2) -26.3%,
+      rgba(255, 255, 255, 0.52) 42.44%,
+      rgba(255, 255, 255, 0.88) 110.19%
+    );
+    transform: rotateY(0deg) rotateX(0deg);
+    transition: transform 1s cubic-bezier(0.5, 0, 0, 1);
+    overflow: hidden;
+    z-index: 0;
+    /* create stacking context */
+  }
+
+  /* Hover gradient behind content */
+  .slider_slide .glass-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      255deg,
+      rgba(255, 255, 255, 0.2) -26.3%,
+      rgba(255, 255, 255, 0.52) 42.44%,
+      rgba(255, 255, 255, 0.88) 110.19%
+    );
+    opacity: 0;
+    transition: opacity 1s cubic-bezier(0.5, 0, 0, 1);
+    z-index: -1;
+    /* sits behind text */
+  }
+
+  /* Hover */
+  .slider_slide:hover .glass-card {
+    transform: rotateY(-2deg) rotateX(5deg);
+  }
+
+  .slider_slide:hover .glass-card::before {
+    opacity: 0.5;
+  }
+
+  /* Base state */
+  .glass-card.is-benefit {
+    position: relative;
+    background: linear-gradient(
+      255deg,
+      rgba(255, 255, 255, 0.2) -26.3%,
+      rgba(255, 255, 255, 0.52) 42.44%,
+      rgba(255, 255, 255, 0.88) 110.19%
+    );
+    transform: rotateY(0deg) rotateX(0deg);
+    transition: transform 1s cubic-bezier(0.5, 0, 0, 1);
+    overflow: hidden;
+    z-index: 0;
+    /* create stacking context */
+  }
+
+  /* Gradient layer */
+  .glass-card.is-benefit::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      255deg,
+      rgba(255, 255, 255, 0.2) -26.3%,
+      rgba(255, 255, 255, 0.52) 42.44%,
+      rgba(255, 255, 255, 0.88) 110.19%
+    );
+    opacity: 0;
+    transition: opacity 1s cubic-bezier(0.5, 0, 0, 1);
+    z-index: -1;
+    /* sits behind text */
+  }
+
+  /* Hover */
+  .glass-card.is-benefit:hover {
+    transform: rotateY(-2deg) rotateX(5deg);
+  }
+
+  .glass-card.is-benefit:hover::before {
+    opacity: 0.5;
+  }
+
+  .timeline_circle {
+    box-shadow: 0.469px -0.937px 0 0 rgba(172, 172, 172, 0.16) inset,
+      1.406px -1.875px 2.812px 0 rgba(255, 255, 255, 0.24) inset,
+      1.312px 1.406px 3.749px 0 rgba(255, 255, 255, 0.72) inset,
+      2.812px 3.749px 11.248px 0 rgba(172, 172, 172, 0.07) inset,
+      0.937px 0.937px 1.875px -0.937px rgba(172, 172, 172, 0.32) inset,
+      0.937px 1.875px 11.248px 0 rgba(0, 0, 0, 0.04),
+      11.248px 22.496px 29.995px -7.499px rgba(74, 74, 74, 0.1);
+  }
