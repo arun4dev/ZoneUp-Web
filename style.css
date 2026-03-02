@@ -1,0 +1,660 @@
+@property --nav-p {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0.0001;
+  /* keep filter pipeline hot */
+}
+
+:root {
+  --nav-dur: 0.8s;
+  --nav-ease: cubic-bezier(0.5, 0, 0, 1);
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -o-font-smoothing: antialiased;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+::selection {
+  color: #845e06;
+  background-color: #fce74f;
+}
+
+[data-anim-scope] [data-anim] {
+  visibility: hidden;
+}
+
+/* Parent never holds a backdrop-filter */
+.navbar_component {
+  background-color: transparent;
+  -webkit-backdrop-filter: initial !important;
+  backdrop-filter: initial !important;
+  transition: none;
+  will-change: auto;
+}
+
+/* One variable drives all visuals for perfect sync */
+.navbar_component .navbar_container,
+.navbar_component[data-wf--navbar--navbar-variant="light"]
+  .navbar_container,
+.navbar_component[data-wf--navbar--navbar-variant="light-dark"]
+  .navbar_container {
+  --nav-p: 0.0001;
+  /* tiny epsilon avoids layer drop */
+  transition: --nav-p var(--nav-dur) var(--nav-ease);
+
+  /* Microscopic baseline alpha so blur never blends against pure 0 */
+  background-color: rgba(255, 255, 255, 0.001);
+  background-image: linear-gradient(
+    255deg,
+    rgba(255, 255, 255, calc(0.2 * var(--nav-p))) -26.3%,
+    rgba(255, 255, 255, calc(0.52 * var(--nav-p))) 42.44%,
+    rgba(255, 255, 255, calc(0.88 * var(--nav-p))) 110.19%
+  );
+  background-blend-mode: normal;
+
+  box-shadow: -2px -2px 4px 0 rgba(
+        255,
+        255,
+        255,
+        calc(0.4 * var(--nav-p))
+      ) inset,
+    2px 2px 4px 0 rgba(255, 255, 255, calc(0.28 * var(--nav-p))) inset,
+    3.6px 7.2px 17.1px 0 rgba(172, 172, 172, calc(0.08 * var(--nav-p)))
+      inset,
+    1.8px 1.8px 3.6px -0.9px rgba(227, 240, 250, calc(0.4 * var(--nav-p)))
+      inset,
+    2px 2px 12px 0 rgba(0, 0, 0, calc(0.12 * var(--nav-p))),
+    4px 15px 16px -10px rgba(74, 74, 74, calc(0.04 * var(--nav-p)));
+
+  /* Never hit hard zero during fast scrolls */
+  -webkit-backdrop-filter: blur(calc(0.001px + (20px * var(--nav-p))));
+  backdrop-filter: blur(calc(0.001px + (20px * var(--nav-p))));
+
+  will-change: backdrop-filter, box-shadow, background;
+  /* removed contain: paint to avoid deferred backdrop updates */
+  isolation: isolate;
+  transform: translateZ(0);
+}
+
+/* Default state */
+body:not(.has-nav-scrolled) .navbar_container {
+  --nav-p: 0.0001;
+}
+
+body:not(.has-nav-scrolled) .navbar_menu-links .navbar_link {
+  color: #fff;
+}
+
+/* Scrolled state */
+body.has-nav-scrolled .navbar_container {
+  --nav-p: 1;
+}
+
+body.has-nav-scrolled .navbar_menu-links .navbar_link {
+  color: var(--_primitives---colors--brand--dark-blue);
+}
+
+.navbar_component .button {
+  transition: color var(--nav-dur) var(--nav-ease),
+    background-color var(--nav-dur) var(--nav-ease),
+    border-color var(--nav-dur) var(--nav-ease),
+    box-shadow var(--nav-dur) var(--nav-ease),
+    opacity var(--nav-dur) var(--nav-ease);
+}
+
+/* Put this LAST. Real link targets incl. Webflow states */
+.navbar_menu-links .w-nav-link,
+.navbar_menu-links .w-nav-link.w--current,
+.navbar_menu-links .navbar_link,
+.navbar_menu-links .navbar_link.w--current,
+.navbar_menu-links .navbar_link:link,
+.navbar_menu-links .navbar_link:visited {
+  transition: color var(--nav-dur) var(--nav-ease),
+    opacity var(--nav-dur) var(--nav-ease);
+}
+
+body:not(.has-nav-scrolled) .navbar_menu-links .w-nav-link,
+body:not(.has-nav-scrolled) .navbar_menu-links .navbar_link {
+  color: #fff !important;
+}
+
+body.has-nav-scrolled .navbar_menu-links .w-nav-link,
+body.has-nav-scrolled .navbar_menu-links .navbar_link {
+  color: var(--_primitives---colors--brand--dark-blue) !important;
+}
+
+@media (min-width: 992px) {
+  .navbar_menu-links:hover .w-nav-link,
+  .navbar_menu-links:hover .navbar_link {
+    opacity: 0.4;
+  }
+
+  .navbar_menu-links:hover .w-nav-link:hover,
+  .navbar_menu-links:hover .navbar_link:hover {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 992px) {
+  .footer_link-container .eyebrow.is-footer {
+    transition: opacity var(--nav-dur) var(--nav-ease);
+  }
+
+  .footer_link-container:has(.eyebrow.is-footer:hover)
+    .eyebrow.is-footer:not(:hover) {
+    opacity: 0.4;
+  }
+
+  .social_container .social-link {
+    transition: opacity var(--nav-dur) var(--nav-ease);
+  }
+
+  .social_container:has(.social-link:hover) .social-link:not(:hover) {
+    opacity: 0.4;
+  }
+}
+
+.navbar_menu-links .w-nav-link,
+.navbar_menu-links .navbar_link {
+  mix-blend-mode: normal;
+  -webkit-text-fill-color: currentColor;
+}
+
+.navbar_logo-link .navbar_logo {
+  transition: opacity 800ms cubic-bezier(0.5, 0, 0, 1), visibility 400ms;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+body:not(.has-nav-scrolled) .navbar_logo-link .navbar_logo.is-light {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+body.has-nav-scrolled .navbar_logo-link .navbar_logo.is-dark {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+@media (max-width: 991px) {
+  body:not(.has-nav-scrolled).has-nav-open .navbar_container {
+    background-image: none !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  body.has-nav-open .navbar_menu-links .w-nav-link,
+  body.has-nav-open .navbar_menu-links .navbar_link {
+    color: var(--_primitives---colors--brand--dark-blue) !important;
+  }
+
+  body.has-nav-open .navbar_logo-link .navbar_logo.is-light {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  body.has-nav-open .navbar_logo-link .navbar_logo.is-dark {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+}
+
+.menu-icon1_line-top,
+.menu-icon1_line-middle-inner,
+.menu-icon1_line-bottom {
+  background-color: #fff;
+  transition: background-color var(--nav-dur) var(--nav-ease);
+}
+
+body.has-nav-scrolled .menu-icon1_line-top,
+body.has-nav-scrolled .menu-icon1_line-middle-inner,
+body.has-nav-scrolled .menu-icon1_line-bottom,
+body.has-nav-open .menu-icon1_line-top,
+body.has-nav-open .menu-icon1_line-middle-inner,
+body.has-nav-open .menu-icon1_line-bottom {
+  background-color: var(--_primitives---colors--brand--dark-blue);
+}
+
+body.no-scroll-menu {
+  overflow: hidden;
+  height: 100vh;
+  overscroll-behavior: none;
+}
+
+/* Variant: dark */
+.navbar_component[data-wf--navbar--navbar-variant="dark"]
+  .navbar_menu-links
+  .w-nav-link,
+.navbar_component[data-wf--navbar--navbar-variant="dark"]
+  .navbar_menu-links
+  .navbar_link {
+  color: var(--_primitives---colors--brand--dark-blue) !important;
+  opacity: 1;
+}
+
+@media (min-width: 992px) {
+  .navbar_component[data-wf--navbar--navbar-variant="dark"]
+    .navbar_menu-links:hover
+    .w-nav-link,
+  .navbar_component[data-wf--navbar--navbar-variant="dark"]
+    .navbar_menu-links:hover
+    .navbar_link {
+    opacity: 0.4;
+  }
+
+  .navbar_component[data-wf--navbar--navbar-variant="dark"]
+    .navbar_menu-links:hover
+    .w-nav-link:hover,
+  .navbar_component[data-wf--navbar--navbar-variant="dark"]
+    .navbar_menu-links:hover
+    .navbar_link:hover {
+    opacity: 1;
+  }
+}
+
+.navbar_component[data-wf--navbar--navbar-variant="dark"]
+  .navbar_logo.is-light {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.navbar_component[data-wf--navbar--navbar-variant="dark"]
+  .navbar_logo.is-dark {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+.navbar_component[data-wf--navbar--navbar-variant="dark"]
+  .menu-icon1_line-top,
+.navbar_component[data-wf--navbar--navbar-variant="dark"]
+  .menu-icon1_line-middle-inner,
+.navbar_component[data-wf--navbar--navbar-variant="dark"]
+  .menu-icon1_line-bottom {
+  background-color: var(
+    --_primitives---colors--brand--dark-blue
+  ) !important;
+}
+
+.navbar_component[data-wf--navbar--navbar-variant="dark"] .button {
+  --wf-button-color-variant: transparent;
+  color: var(--_primitives---colors--brand--bio-blue) !important;
+  background-color: transparent !important;
+  border-color: currentColor;
+}
+
+.navbar_component[data-wf--navbar--navbar-variant="dark"]
+  .button[data-wf--button--color-variant="transparent-light"],
+.navbar_component[data-wf--navbar--navbar-variant="dark"] .button:hover,
+.navbar_component[data-wf--navbar--navbar-variant="dark"] .button:focus,
+.navbar_component[data-wf--navbar--navbar-variant="dark"] .button:active {
+  color: var(--_primitives---colors--brand--bio-blue) !important;
+  background-color: transparent !important;
+  border-color: currentColor;
+}
+
+.navbar_component[data-wf--navbar--navbar-variant="dark"] .button svg,
+.navbar_component[data-wf--navbar--navbar-variant="dark"] .button svg * {
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+/* Button baseline stability */
+.navbar_component .button {
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  contain: layout paint;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  border-style: solid;
+  border-width: 1px;
+  border-color: transparent;
+  isolation: isolate;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .navbar_component .button:focus,
+  .navbar_component .button:focus-visible,
+  .navbar_component .button:active {
+    outline: none;
+    box-shadow: inherit;
+  }
+}
+
+body:not(.has-nav-scrolled) .navbar_component .button {
+  border-color: rgba(255, 255, 255, 0.32) !important;
+  background-clip: padding-box;
+}
+
+body.has-nav-scrolled .navbar_component .button {
+  border-color: transparent !important;
+}
+
+.navbar_component .button:focus,
+.navbar_component .button:active {
+  border-color: inherit;
+}
+
+/* Tablet and down: closed by default, only opens when flagged */
+@media (max-width: 991px) {
+  .w-nav[data-animation="over-right"] .w-nav-overlay,
+  .w-nav[data-animation="over-right"] .w-nav-menu {
+    position: fixed !important;
+    top: -1rem !important;
+    left: -1rem !important;
+    transform: translate3d(0, 0, 0) !important;
+    z-index: 1 !important;
+
+    /* CLOSED baseline */
+    display: none !important;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--nav-dur, 0.8s)
+      var(--nav-ease, cubic-bezier(0.5, 0, 0, 1));
+    will-change: opacity;
+  }
+
+  /* OPEN state is the only time it shows and accepts input */
+  .w-nav[data-animation="over-right"] .w-nav-overlay[data-nav-menu-open],
+  .w-nav[data-animation="over-right"] .w-nav-menu[data-nav-menu-open] {
+    display: block !important;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Make sure toggle stays clickable above overlay */
+  .w-nav-button {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+/* Phone offsets */
+@media (max-width: 478px) {
+  .w-nav[data-animation="over-right"] .w-nav-overlay,
+  .w-nav[data-animation="over-right"] .w-nav-menu {
+    top: -0.75rem !important;
+    left: -0.75rem !important;
+  }
+}
+
+/* Current nav link indicator */
+.navbar_menu-links .w-nav-link.w--current::before,
+.navbar_menu-links .navbar_link.w--current::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+  margin-right: 6px;
+  vertical-align: middle;
+  transform: translateY(-1px);
+  /* optical alignment */
+}
+
+.text-item,
+.paragraph-item,
+.scrolling_module_image {
+  transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Page CSS: stop hiding the host */
+.navbar_component {
+  opacity: 1;
+}
+
+/* Hide only the interactive content, keep the container painted */
+.navbar_container > :not(.navbar_background-keep) {
+  opacity: 0;
+  transition: opacity 2s ease 2s;
+  /* same timings you used */
+}
+
+/* When JS runs, flip this class to reveal */
+.navbar_component.is-ready
+  .navbar_container
+  > :not(.navbar_background-keep) {
+  opacity: 1;
+}
+
+html {
+  font-size: 18px;
+}
+
+/* Ensure all elements inherit the color from its parent */
+a,
+.w-input,
+.w-select,
+.w-tab-link,
+.w-nav-link,
+.w-nav-brand,
+.w-dropdown-btn,
+.w-dropdown-toggle,
+.w-slider-arrow-left,
+.w-slider-arrow-right,
+.w-dropdown-link {
+  color: inherit;
+  text-decoration: inherit;
+  font-size: inherit;
+}
+
+/* Focus state style for keyboard navigation for the focusable elements */
+*[tabindex]:focus-visible,
+input[type="file"]:focus-visible {
+  outline: 0.125rem solid #4d65ff;
+  outline-offset: 0.125rem;
+}
+
+/* Get rid of top margin on first element in any rich text element */
+.w-richtext > :not(div):first-child,
+.w-richtext > div:first-child > :first-child {
+  margin-top: 0 !important;
+}
+
+/* Get rid of bottom margin on last element in any rich text element */
+.w-richtext > :last-child,
+.w-richtext ol li:last-child,
+.w-richtext ul li:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* Prevent all click and hover interaction with an element */
+.pointer-events-off {
+  pointer-events: none;
+}
+
+/* Enables all click and hover interaction with an element */
+.pointer-events-on {
+  pointer-events: auto;
+}
+
+/* Create a class of .div-square which maintains a 1:1 dimension of a div */
+.div-square::after {
+  content: "";
+  display: block;
+  padding-bottom: 100%;
+}
+
+/* Make sure containers never lose their center alignment */
+.container-medium,
+.container-small,
+.container-large {
+  margin-right: auto !important;
+  margin-left: auto !important;
+}
+
+/* Apply "..." after 3 lines of text */
+.text-style-3lines {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+/* Apply "..." after 2 lines of text */
+.text-style-2lines {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* Adds inline flex display */
+.display-inlineflex {
+  display: inline-flex;
+}
+
+/* These classes are never overwritten */
+.hide {
+  display: none !important;
+}
+
+/* Remove default Webflow chevron from form select */
+select {
+  -webkit-appearance: none;
+}
+
+@media screen and (max-width: 991px) {
+  .hide,
+  .hide-tablet {
+    display: none !important;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .hide-mobile-landscape {
+    display: none !important;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .hide-mobile {
+    display: none !important;
+  }
+}
+
+.margin-0 {
+  margin: 0rem !important;
+}
+
+.padding-0 {
+  padding: 0rem !important;
+}
+
+.spacing-clean {
+  padding: 0rem !important;
+  margin: 0rem !important;
+}
+
+.margin-top {
+  margin-right: 0rem !important;
+  margin-bottom: 0rem !important;
+  margin-left: 0rem !important;
+}
+
+.padding-top {
+  padding-right: 0rem !important;
+  padding-bottom: 0rem !important;
+  padding-left: 0rem !important;
+}
+
+.margin-right {
+  margin-top: 0rem !important;
+  margin-bottom: 0rem !important;
+  margin-left: 0rem !important;
+}
+
+.padding-right {
+  padding-top: 0rem !important;
+  padding-bottom: 0rem !important;
+  padding-left: 0rem !important;
+}
+
+.margin-bottom {
+  margin-top: 0rem !important;
+  margin-right: 0rem !important;
+  margin-left: 0rem !important;
+}
+
+.padding-bottom {
+  padding-top: 0rem !important;
+  padding-right: 0rem !important;
+  padding-left: 0rem !important;
+}
+
+.margin-left {
+  margin-top: 0rem !important;
+  margin-right: 0rem !important;
+  margin-bottom: 0rem !important;
+}
+
+.padding-left {
+  padding-top: 0rem !important;
+  padding-right: 0rem !important;
+  padding-bottom: 0rem !important;
+}
+
+.margin-horizontal {
+  margin-top: 0rem !important;
+  margin-bottom: 0rem !important;
+}
+
+.padding-horizontal {
+  padding-top: 0rem !important;
+  padding-bottom: 0rem !important;
+}
+
+.margin-vertical {
+  margin-right: 0rem !important;
+  margin-left: 0rem !important;
+}
+
+.padding-vertical {
+  padding-right: 0rem !important;
+  padding-left: 0rem !important;
+}
+
+/* Apply "..." at 100% width */
+.truncate-width {
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Removes native scrollbar */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  overflow: -moz-scrollbars-none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.store-icon{
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  align-items: center;
+}
+.playIcon{
+  width: 50px;
+  height: 50px;
+}
